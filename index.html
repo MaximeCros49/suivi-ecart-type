@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Suivi perso écart-type maxou</title><link rel="stylesheet" href="./style.css"><link rel="icon" href="./favicon.svg">
+<header><div class="row"><b class="brand"><i>σ</i> Suivi perso écart-type maxou</b><div class="actions" id="dashboardActions" hidden><button id="retrySync" hidden type="button">Réessayer la connexion</button><button id="clear" class="clear" aria-expanded="false" aria-controls="clearConfirm" title="Supprimer tout l’historique enregistré">Vider les données</button><button id="export">Exporter CSV</button><button id="uploadButton" class="blue" onclick="document.getElementById('upload').click()">＋ Importer Excel / JSON</button><input hidden type="file" id="upload" accept=".xlsx,.xlsm,.json"><button id="backup" type="button">Sauvegarde JSON</button><button id="logout" type="button">Déconnexion</button></div></div></header>
+<section id="loginPanel" class="login-panel">
+  <h1>Connexion privée</h1>
+  <p>Identifie-toi pour accéder à ton historique des écarts types.</p>
+  <form id="loginForm">
+    <label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required>
+    <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
+    <button id="loginButton" class="blue" type="submit">Se connecter</button>
+    <p id="loginError" class="error" role="alert" hidden></p>
+  </form>
+</section>
+<main id="dashboard" hidden><div class="clear-confirm" id="clearConfirm" role="region" aria-label="Confirmation de la réinitialisation" hidden><div><b>Vider toutes les données ?</b><p>Toutes les années seront supprimées de ta base de données, sur tous tes appareils. Tes fichiers Excel d’origine resteront intacts.</p></div><div class="clear-security"><label for="clearPin">Code de confirmation</label><input id="clearPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="••••" aria-describedby="clearError"><div class="actions"><button id="cancelClear" type="button">Annuler</button><button id="confirmClear" type="button" class="clear" disabled>Confirmer</button></div><p id="clearError" role="alert" hidden></p></div></div><div class="row heading"><div><h1>Suivi des écarts types</h1><div id="source" role="status"></div></div><div class="actions"><label class="year-label" for="year">Année</label><select id="year" aria-label="Année"></select></div></div>
+<section id="hero"></section>
+<div class="row section-heading"><h2>Répartition par série</h2><div class="switch"><button id="annualNav">Année</button><button id="monthlyNav">Mois</button></div></div><div id="series"></div>
+<article><div class="row"><h2 id="daily"></h2></div><div id="days"></div></article>
+<article><div class="row"><h2 id="annual"></h2><small>Choisis un mois dans le tableau pour voir le détail.</small></div><div id="months"></div></article>
+<article id="trendPanel" aria-labelledby="trendTitle"><div class="row"><div><h2 id="trendTitle">Évolution mensuelle des écarts types</h2><p class="trend-subtitle" id="trendRange"></p></div><div class="trend-controls"><div class="actions"><label class="year-label" for="trendYearSelect">Année</label><select id="trendYearSelect" aria-label="Année du graphique"></select></div><div class="switch" id="trendSwitch"><button id="trendAll" type="button" aria-pressed="true">Toutes les années</button><button id="trendYear" type="button" aria-pressed="false">Année sélectionnée</button></div></div></div><p id="trendHint" class="trend-hint"></p><div id="trendChart" class="trend-chart"></div><div id="trendTable" class="trend-table"></div></article>
+<details><summary>Calculs et données importées</summary><p id="footnote"></p></details></main><script src="./config.js"></script><script src="./auth.js"></script><script src="./app.js"></script></html>
